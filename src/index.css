@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-soft: "Tangerine", cursive;
+  --font-hindi: "Noto Serif Devanagari", serif;
+  --font-dev: "Noto Sans Devanagari", sans-serif;
+  --font-body: "Cormorant Garamond", serif;
+  --color-wine: #140307;
+  --color-wine-2: #2a0810;
+  --color-rose: #c41e4a;
+  --color-blush: #ffb3c1;
+  --color-gold: #e8c56b;
+  --color-gold-2: #b8892c;
+  --color-cream: #fff4e4;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #140307;
+  color: #fff4e4;
+  overflow-x: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: "Cormorant Garamond", "Noto Serif Devanagari", serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: "Cinzel", serif;
+}
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+.font-soft {
+  font-family: "Tangerine", cursive;
+}
+.font-hindi {
+  font-family: "Noto Serif Devanagari", serif;
+}
+.font-dev {
+  font-family: "Noto Sans Devanagari", sans-serif;
+}
+
+/* Grain + silk */
+.grain::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff6d6 0%, #f0d078 38%, #c4922a 72%, #fff1b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rose-text {
+  background: linear-gradient(180deg, #fff 0%, #ffd0dc 30%, #ff4d73 68%, #8b1030 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.love-3d {
+  font-family: "Great Vibes", cursive;
+  line-height: 0.9;
+  background: linear-gradient(180deg, #fff8fb 0%, #ffd6e4 28%, #ff4d73 58%, #7a1028 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 18px rgba(196, 30, 74, 0.45));
+  transform: perspective(700px) rotateX(18deg);
+  letter-spacing: 0.04em;
+}
+
+.gold-frame {
+  border: 1px solid rgba(232, 197, 107, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(20, 3, 7, 0.6) inset,
+    0 0 0 6px rgba(184, 137, 44, 0.12) inset,
+    0 18px 50px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(232, 197, 107, 0.08);
+}
+
+.silk-card {
+  background:
+    linear-gradient(160deg, rgba(80, 18, 32, 0.78), rgba(20, 3, 7, 0.88)),
+    radial-gradient(120% 80% at 10% 0%, rgba(232, 197, 107, 0.18), transparent 50%);
+  backdrop-filter: blur(16px);
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.perspective {
+  perspective: 1200px;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.14);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateX(12px) rotate(8deg);
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 110vh, 0) rotate(360deg);
+    opacity: 0.15;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1);
+  }
+  40% {
+    transform: scaleY(1.12) scaleX(0.92);
+    filter: brightness(1.25);
+  }
+  70% {
+    transform: scaleY(0.92) scaleX(1.08);
+    filter: brightness(0.9);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes glowpulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(232, 197, 107, 0.25), 0 0 40px rgba(196, 30, 74, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 32px rgba(232, 197, 107, 0.55), 0 0 70px rgba(196, 30, 74, 0.32);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes bloom {
+  0% {
+    transform: scale(0.4) rotate(-20deg);
+    filter: saturate(0.6);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: saturate(1.15);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes type-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+.animate-floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+.animate-sway {
+  animation: sway 6s ease-in-out infinite;
+}
+.animate-flicker {
+  animation: flicker 0.85s ease-in-out infinite;
+}
+.animate-orbit {
+  animation: orbit 18s linear infinite;
+}
+.animate-glow {
+  animation: glowpulse 2.6s ease-in-out infinite;
+}
+.animate-sparkle {
+  animation: sparkle 2.2s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 244, 228, 0.35), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.8s linear infinite;
+}
+
+.petal {
+  position: absolute;
+  top: -10vh;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  pointer-events: none;
+}
+
+.flame {
+  width: 18px;
+  height: 32px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 50% 80%, #fff6c2, #ffb347 40%, #ff4d18 70%, transparent 78%);
+  filter: blur(0.2px);
+  transform-origin: center bottom;
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+.scroll-hide {
+  scrollbar-width: none;
+}
+
+.ornament-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e8c56b, transparent);
+}
+
+/* Safe areas */
+.safe-x {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+.safe-b {
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
